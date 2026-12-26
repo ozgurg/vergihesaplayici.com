@@ -53,8 +53,7 @@ export const lazyVueComponentsResolver = (): (name: string) => { name: string; f
     };
 };
 
-// oxlint-disable-next-line import/no-default-export
-export default function lazyVueComponentsPlugin(options: LazyVueComponentsOptions): Plugin {
+export const lazyVueComponentsPlugin = (options: LazyVueComponentsOptions): Plugin => {
     const virtualModuleId = "virtual:lazy-vue-components";
     const resolvedVirtualModuleId = `\0${virtualModuleId}`;
 
@@ -116,4 +115,4 @@ export default function lazyVueComponentsPlugin(options: LazyVueComponentsOption
             });
         }
     };
-}
+};

@@ -29,8 +29,9 @@ import type { HtmlAttrs_dl } from "@/types/html.js";
 import type { Props as CalculatorResultListItemProps } from "@/components/calculator-result-list-item.vue";
 import type { Props as CalculatorResultListItemDetailsProps } from "@/components/calculator-result-list-item-details.vue";
 
-export type Item = (CalculatorResultListItemProps & CalculatorResultListItemDetailsProps) & {
+export type Item = CalculatorResultListItemProps & {
     key: string;
+    details?: CalculatorResultListItemDetailsProps["details"];
 };
 
 export type Props = {

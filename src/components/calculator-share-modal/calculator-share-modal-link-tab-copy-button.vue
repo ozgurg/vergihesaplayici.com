@@ -22,13 +22,15 @@ import { icon_check } from "@/utils/icons.js";
 
 const COPIED_FLASH_TIMEOUT_IN_MS = 1_000;
 
-// oxlint-disable-next-line typescript/no-non-null-assertion
-const url = inject<URL>("url")!;
+const url = inject<URL>("url");
 const isCopied = ref<boolean>(false);
 
 let copiedTimeout: ReturnType<typeof setTimeout> | null = null;
 
 const _copy = (): Promise<void> => {
+    if (!url) {
+        return Promise.reject(new Error("URL is not provided"));
+    }
     return copyUrlToClipboard(url);
 };
 

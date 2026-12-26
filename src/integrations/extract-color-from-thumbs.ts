@@ -1,12 +1,10 @@
 import type { AstroIntegration } from "astro";
 
-// oxlint-disable-next-line import/no-relative-parent-imports
-import { extractColorFromThumbs } from "./../utils/thumb-loader.js";
+import { extractColorFromThumbs } from "@/utils/thumb-loader.js";
 
 const INTEGRATION_NAME = "extract-color-from-thumbs";
 
-// oxlint-disable-next-line import/no-default-export
-export default function extractColorFromThumbsIntegration(): AstroIntegration {
+export const extractColorFromThumbsIntegration = (): AstroIntegration => {
     return {
         name: INTEGRATION_NAME,
         hooks: {
@@ -21,4 +19,4 @@ export default function extractColorFromThumbsIntegration(): AstroIntegration {
             }
         }
     };
-}
+};

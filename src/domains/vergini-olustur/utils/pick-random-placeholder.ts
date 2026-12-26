@@ -39,8 +39,12 @@ const shuffleArray = <T>(array: readonly T[]): T[] => {
     const copy = [...array];
     for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        // @ts-expect-error: FIXME
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+        const current = copy[i];
+        const random = copy[j];
+        if (current !== undefined && random !== undefined) {
+            copy[i] = random;
+            copy[j] = current;
+        }
     }
     return copy;
 };

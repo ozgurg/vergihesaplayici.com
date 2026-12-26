@@ -18,7 +18,6 @@ export const MINIMUM_WAGE_GROSS_MONTHLY = 28_075;
 // oxlint-disable-next-line import/no-unassigned-import
 import "balloon-css";
 
-/* oxlint-disable no-magic-numbers */
 import type { Props as AlertProps } from "@/components/common/alert.vue";
 
 const DECIMAL_PLACES = 1;

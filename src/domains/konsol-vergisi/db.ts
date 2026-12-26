@@ -1,12 +1,10 @@
-// oxlint-disable import/no-namespace
-
 import type { Brand, Preset } from "@/domains/konsol-vergisi/types.js";
 import type { PageSlug } from "@/types/page-def.js";
-import * as Nintendo from "@/domains/konsol-vergisi/db/nintendo.js";
-import * as Valve from "@/domains/konsol-vergisi/db/valve.js";
-import * as Sony from "@/domains/konsol-vergisi/db/sony.js";
-import * as Microsoft from "@/domains/konsol-vergisi/db/microsoft.js";
-import * as Asus from "@/domains/konsol-vergisi/db/asus.js";
+import { brand as nintendoBrand, presets as nintendoPresets } from "@/domains/konsol-vergisi/db/nintendo.js";
+import { brand as valveBrand, presets as valvePresets } from "@/domains/konsol-vergisi/db/valve.js";
+import { brand as sonyBrand, presets as sonyPresets } from "@/domains/konsol-vergisi/db/sony.js";
+import { brand as microsoftBrand, presets as microsoftPresets } from "@/domains/konsol-vergisi/db/microsoft.js";
+import { brand as asusBrand, presets as asusPresets } from "@/domains/konsol-vergisi/db/asus.js";
 
 const withBrandId = (
     presets: Omit<Preset, "brandId">[],
@@ -19,19 +17,19 @@ const withBrandId = (
 };
 
 export const Brands: Brand[] = [
-    Nintendo.brand,
-    Valve.brand,
-    Sony.brand,
-    Microsoft.brand,
-    Asus.brand
+    nintendoBrand,
+    valveBrand,
+    sonyBrand,
+    microsoftBrand,
+    asusBrand
 ] as const;
 
 export const Presets: Preset[] = [
-    ...withBrandId(Nintendo.presets, Nintendo.brand.id),
-    ...withBrandId(Valve.presets, Valve.brand.id),
-    ...withBrandId(Sony.presets, Sony.brand.id),
-    ...withBrandId(Microsoft.presets, Microsoft.brand.id),
-    ...withBrandId(Asus.presets, Asus.brand.id)
+    ...withBrandId(nintendoPresets, nintendoBrand.id),
+    ...withBrandId(valvePresets, valveBrand.id),
+    ...withBrandId(sonyPresets, sonyBrand.id),
+    ...withBrandId(microsoftPresets, microsoftBrand.id),
+    ...withBrandId(asusPresets, asusBrand.id)
 ] as const;
 
 const getStatusPriority = (status?: string): number => {

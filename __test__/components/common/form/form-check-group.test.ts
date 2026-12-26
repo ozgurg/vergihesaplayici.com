@@ -50,8 +50,7 @@ describe("components/common/form/form-check-group.vue", () => {
         const wrapper = mount(FormCheckGroup, {
             props: { name: testName }
         });
-        // @ts-expect-error: FIXME
-        expect(wrapper.vm.NAME).toBe(testName);
+        expect((wrapper.vm as any).NAME).toBe(testName);
     });
 
     it("generates a unique `name` value for each instance if `name` is not provided", () => {
@@ -71,7 +70,7 @@ describe("components/common/form/form-check-group.vue", () => {
 
     it("sets a unique `--anchor-name` CSS variable", () => {
         const wrapper = mount(FormCheckGroup);
-        const style = getComputedStyle(wrapper.element).getPropertyValue("--anchor-name");
+        const style = wrapper.element.style.getPropertyValue("--anchor-name");
         expect(style).toMatch(/^--form-check-group-checked-indicator-[\w-]+$/u);
     });
 

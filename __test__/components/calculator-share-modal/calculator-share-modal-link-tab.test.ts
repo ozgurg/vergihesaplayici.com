@@ -34,13 +34,11 @@ describe("components/calculator-share-modal/calculator-share-modal-link-tab.vue"
         const wrapper = createWrapper();
         const newUrl = new URL("https://vergihesaplamayici.com");
 
-        // @ts-expect-error: FIXME
-        const beforeFacebookShareUrl = wrapper.vm.facebookShareUrl;
+        const beforeFacebookShareUrl = (wrapper.vm as any).facebookShareUrl;
 
         await wrapper.setProps({ url: newUrl });
         await wrapper.vm.$nextTick();
 
-        // @ts-expect-error: FIXME
-        expect(wrapper.vm.facebookShareUrl).not.toBe(beforeFacebookShareUrl);
+        expect((wrapper.vm as any).facebookShareUrl).not.toBe(beforeFacebookShareUrl);
     });
 });

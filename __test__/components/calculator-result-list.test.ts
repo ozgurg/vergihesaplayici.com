@@ -6,9 +6,9 @@ import CalculatorResultListItemDetails from "@/components/calculator-result-list
 import CalculatorResultList from "@/components/calculator-result-list.vue";
 
 const TEST_ITEMS = [
-    { key: "taxFree", label: "Tax Free Price", value: "100", variant: "tax-free-price", isMuted: false },
-    { key: "total", label: "Total Tax", value: "20", variant: "total-tax", isMuted: true },
-    { key: "taxAdded", label: "Tax Added Price", value: "120", variant: "tax-added-price" }
+    { key: "taxFree", label: "Tax Free Price", value: "100", variant: "tax-free-price" as const, isMuted: false },
+    { key: "total", label: "Total Tax", value: "20", variant: "total-tax" as const, isMuted: true },
+    { key: "taxAdded", label: "Tax Added Price", value: "120", variant: "tax-added-price" as const }
 ];
 
 const DEFAULT_OPTIONS = {
@@ -22,7 +22,6 @@ describe("components/calculator-result-list.vue", () => {
     testRootClass(CalculatorResultList, "calculator-result-list", DEFAULT_OPTIONS);
 
     it("renders given items as `<calculator-result-list-item />`", () => {
-        // @ts-expect-error: FIXME
         const wrapper = mount(CalculatorResultList, DEFAULT_OPTIONS);
 
         const calculatorResultListItems = wrapper.findAllComponents(CalculatorResultListItem as any);
@@ -41,7 +40,6 @@ describe("components/calculator-result-list.vue", () => {
     });
 
     it("has `aria-label`", () => {
-        // @ts-expect-error: FIXME
         const wrapper = mount(CalculatorResultList, DEFAULT_OPTIONS);
         expect(wrapper.attributes("aria-label")).toBeTruthy();
     });

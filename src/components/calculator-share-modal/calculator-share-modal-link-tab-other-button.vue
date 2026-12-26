@@ -13,11 +13,13 @@
 </template>
 
 <script lang="ts" setup>
-// oxlint-disable-next-line typescript/no-non-null-assertion
-const url = inject<URL>("url")!;
+const url = inject<URL>("url");
 const isLoading = ref<boolean>(false);
 
 const _share = (): Promise<void> => {
+    if (!url) {
+        return Promise.reject(new Error("URL is not provided"));
+    }
     return shareUrl({
         text: document.title,
         url

@@ -22,9 +22,7 @@ export class TaxCalculator<TaxId extends string = string> {
 
         if (isReversed) {
             // Reverse: Tax Added -> Tax Free
-            for (let i = this.#taxSteps.length - 1; i >= 0; i--) {
-                // oxlint-disable-next-line typescript/no-non-null-assertion
-                const step = this.#taxSteps[i]!;
+            for (const step of this.#taxSteps.toReversed()) {
 
                 const isFixed = step.type === "fixed";
                 const baseAmount = currentAmount;

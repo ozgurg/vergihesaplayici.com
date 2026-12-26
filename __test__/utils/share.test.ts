@@ -26,8 +26,7 @@ describe("utils/share.js", () => {
         });
 
         it("throws error if Web Share API is not supported", () => {
-            // @ts-expect-error test unsupported share API
-            delete window.navigator.share;
+            Reflect.deleteProperty(window.navigator, "share");
             expect(() => {
                 shareUrl(testParams);
             }).toThrow("Web Share API is not supported");
@@ -69,8 +68,7 @@ describe("utils/share.js", () => {
         });
 
         it("throws error if Web Share API is not supported", () => {
-            // @ts-expect-error test unsupported share API
-            delete window.navigator.share;
+            Reflect.deleteProperty(window.navigator, "share");
             expect(() => {
                 sharePngFile(testParams);
             }).toThrow("Web Share API is not supported");
