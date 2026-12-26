@@ -1,5 +1,4 @@
 /// <reference types="vitest/config" />
-// oxlint-disable typescript/no-explicit-any
 import { getViteConfig } from "astro/config";
 
 process.env.TZ = "Europe/Istanbul";
@@ -62,4 +61,4 @@ export default getViteConfig({
             ]
         }
     }
-} as any, { site: "https://vergihesaplayici.com" });
+}, { site: "https://vergihesaplayici.com" });

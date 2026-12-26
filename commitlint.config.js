@@ -1,5 +1,4 @@
-// oxlint-disable-next-line import/no-anonymous-default-export, import/no-default-export
-export default {
+const config = {
     extends: [
         "@commitlint/config-conventional"
     ],
@@ -36,3 +35,6 @@ export default {
         ]
     }
 };
+
+// oxlint-disable-next-line import/no-default-export
+export default config;

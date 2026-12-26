@@ -28,8 +28,7 @@ import { icon_check, icon_download } from "@/utils/icons.js";
 const DOWNLOADED_FLASH_TIMEOUT_IN_MS = 1_000;
 
 const screenshotEl = inject<Ref<CalculatorShareModalScreenshotTabScreenshotInstance>>("screenshotEl");
-// oxlint-disable-next-line typescript/no-non-null-assertion
-const screenshotFileName = inject<string>("screenshotFileName")!;
+const screenshotFileName = inject<string>("screenshotFileName", "");
 const isDownloaded = ref<boolean>(false);
 
 let downloadedTimeout: ReturnType<typeof setTimeout> | null = null;

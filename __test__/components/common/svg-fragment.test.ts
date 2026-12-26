@@ -1,5 +1,5 @@
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import SvgFragment from "@/components/common/svg-fragment.vue";
 
 describe("components/common/svg-fragment.vue", () => {
@@ -50,10 +50,9 @@ describe("components/common/svg-fragment.vue", () => {
     });
 
     it("handles falsy `match[1]` in attr extraction", () => {
-        // oxlint-disable no-extend-native
         const originalExec = RegExp.prototype.exec;
         let count = 0;
-        RegExp.prototype.exec = function exec(string) {
+        const execSpy = vi.spyOn(RegExp.prototype, "exec").mockImplementation(function exec(this: RegExp, string: string) {
             const res = originalExec.call(this, string);
             if (res && this.source === String.raw`([\w-]+)(?:=(["'])(.*?)\2)?`) {
                 count++;
@@ -64,7 +63,7 @@ describe("components/common/svg-fragment.vue", () => {
                 }
             }
             return res;
-        };
+        });
         try {
             const wrapper = mount(SvgFragment, {
                 props: {
@@ -73,7 +72,7 @@ describe("components/common/svg-fragment.vue", () => {
             });
             expect(wrapper.find("svg").attributes("class")).toBeUndefined();
         } finally {
-            RegExp.prototype.exec = originalExec;
+            execSpy.mockRestore();
         }
     });
 });

@@ -19,18 +19,17 @@ describe("components/common/form/form-control-number.vue", () => {
             props: { modelValue: 1_000 }
         });
 
-        // @ts-expect-error: FIXME
-        wrapper.vm.displayValue = "2000";
+        const vm = wrapper.vm as any;
+
+        vm.displayValue = "2000";
         expect(wrapper.vm.modelValue).toBe(2_000);
         expect(wrapper.vm.modelValue).toBeTypeOf("number");
 
-        // @ts-expect-error: FIXME
-        wrapper.vm.displayValue = "3.000";
+        vm.displayValue = "3.000";
         expect(wrapper.vm.modelValue).toBe(3_000);
         expect(wrapper.vm.modelValue).toBeTypeOf("number");
 
-        // @ts-expect-error: FIXME
-        wrapper.vm.displayValue = "4.000,00";
+        vm.displayValue = "4.000,00";
         expect(wrapper.vm.modelValue).toBe(4_000);
         expect(wrapper.vm.modelValue).toBeTypeOf("number");
     });
@@ -39,16 +38,14 @@ describe("components/common/form/form-control-number.vue", () => {
         const wrapper = mount(FormControlNumber, {
             props: { modelValue: 1_234.56 }
         });
-        // @ts-expect-error: FIXME
-        expect(wrapper.vm.displayValue).toBe("1.234,56");
+        expect((wrapper.vm as any).displayValue).toBe("1.234,56");
     });
 
     it("formats `displayValue` correctly using `locale`", () => {
         const wrapper = mount(FormControlNumber, {
             props: { modelValue: 1_234.56, locale: "en-US" }
         });
-        // @ts-expect-error: FIXME
-        expect(wrapper.vm.displayValue).toBe("1,234.56");
+        expect((wrapper.vm as any).displayValue).toBe("1,234.56");
     });
 
     it("prevents input of disallowed keys", () => {
@@ -60,8 +57,7 @@ describe("components/common/form/form-control-number.vue", () => {
         };
         const wrapper = mount(FormControlNumber);
 
-        // @ts-expect-error: FIXME
-        wrapper.vm.preventDisallowedKeyInput(mockEvent);
+        (wrapper.vm as any).preventDisallowedKeyInput(mockEvent);
         expect(mockEvent.preventDefault).toHaveBeenCalled();
     });
 
@@ -74,8 +70,7 @@ describe("components/common/form/form-control-number.vue", () => {
         };
         const wrapper = mount(FormControlNumber);
 
-        // @ts-expect-error: FIXME
-        wrapper.vm.preventDisallowedKeyInput(mockEvent);
+        (wrapper.vm as any).preventDisallowedKeyInput(mockEvent);
         expect(mockEvent.preventDefault).not.toHaveBeenCalled();
     });
 
@@ -88,8 +83,7 @@ describe("components/common/form/form-control-number.vue", () => {
         };
         const wrapper = mount(FormControlNumber);
 
-        // @ts-expect-error: FIXME
-        wrapper.vm.preventDisallowedKeyInput(mockEvent);
+        (wrapper.vm as any).preventDisallowedKeyInput(mockEvent);
         expect(mockEvent.preventDefault).not.toHaveBeenCalled();
     });
 
@@ -101,8 +95,7 @@ describe("components/common/form/form-control-number.vue", () => {
             metaKey: false
         };
         const wrapperCtrlKey = mount(FormControlNumber);
-        // @ts-expect-error: FIXME
-        wrapperCtrlKey.vm.preventDisallowedKeyInput(mockEventCtrlKey);
+        (wrapperCtrlKey.vm as any).preventDisallowedKeyInput(mockEventCtrlKey);
         expect(mockEventCtrlKey.preventDefault).not.toHaveBeenCalled();
 
         const mockEventMetaKey = {
@@ -112,8 +105,7 @@ describe("components/common/form/form-control-number.vue", () => {
             metaKey: false
         };
         const wrapperMetaKey = mount(FormControlNumber);
-        // @ts-expect-error: FIXME
-        wrapperMetaKey.vm.preventDisallowedKeyInput(mockEventMetaKey);
+        (wrapperMetaKey.vm as any).preventDisallowedKeyInput(mockEventMetaKey);
         expect(mockEventMetaKey.preventDefault).not.toHaveBeenCalled();
     });
 
@@ -121,8 +113,7 @@ describe("components/common/form/form-control-number.vue", () => {
     it("calls keydown handler when a key is pressed", async () => {
         const wrapper = mount(FormControlNumber);
 
-        // @ts-expect-error: FIXME
-        const preventDisallowedKeyInputSpy = vi.spyOn(wrapper.vm, "preventDisallowedKeyInput");
+        const preventDisallowedKeyInputSpy = vi.spyOn(wrapper.vm as any, "preventDisallowedKeyInput");
 
         const input = wrapper.find("input");
 

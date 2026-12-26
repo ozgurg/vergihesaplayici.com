@@ -1,9 +1,7 @@
-// oxlint-disable import/no-namespace
-
 import type { Brand, Preset } from "@/domains/telefon-vergisi/types.js";
 import type { PageSlug } from "@/types/page-def.js";
-import * as Apple from "@/domains/telefon-vergisi/db/apple.js";
-import * as Samsung from "@/domains/telefon-vergisi/db/samsung.js";
+import { brand as appleBrand, presets as applePresets } from "@/domains/telefon-vergisi/db/apple.js";
+import { brand as samsungBrand, presets as samsungPresets } from "@/domains/telefon-vergisi/db/samsung.js";
 
 const withBrandId = (
     presets: Omit<Preset, "brandId">[],
@@ -16,13 +14,13 @@ const withBrandId = (
 };
 
 export const Brands: Brand[] = [
-    Apple.brand,
-    Samsung.brand
+    appleBrand,
+    samsungBrand
 ] as const;
 
 export const Presets: Preset[] = [
-    ...withBrandId(Apple.presets, Apple.brand.id),
-    ...withBrandId(Samsung.presets, Samsung.brand.id)
+    ...withBrandId(applePresets, appleBrand.id),
+    ...withBrandId(samsungPresets, samsungBrand.id)
 ] as const;
 
 const getStatusPriority = (status?: string): number => {

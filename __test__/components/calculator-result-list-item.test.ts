@@ -53,10 +53,9 @@ describe("components/calculator-result-list-item.vue", () => {
         const testProps = {
             label: "Tax Free Price",
             value: "100",
-            variant: "tax-free-price"
+            variant: "tax-free-price" as const
         };
         const wrapper = mount(CalculatorResultListItem, {
-            // @ts-expect-error: FIXME
             props: testProps
         });
 

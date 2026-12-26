@@ -1,11 +1,10 @@
-// oxlint-disable typescript/no-explicit-any
 import path from "node:path";
 import { defineConfig } from "astro/config";
 import { loadEnv } from "vite";
 import packageJson from "./package.json" with { type: "json" };
 
-import extractColorFromThumbsIntegration from "./src/integrations/extract-color-from-thumbs.js";
-import fetchApplePricesIntegration from "./src/integrations/fetch-apple-prices.js";
+import { extractColorFromThumbsIntegration } from "./src/integrations/extract-color-from-thumbs.js";
+import { fetchApplePricesIntegration } from "./src/integrations/fetch-apple-prices.js";
 import astroCompressIntegration from "astro-compress";
 import astroVueIntegration from "@astrojs/vue";
 import astroSitemapIntegration from "@astrojs/sitemap";
@@ -13,7 +12,7 @@ import { EnumChangefreq } from "sitemap";
 
 import autoImportPlugin from "unplugin-auto-import/vite";
 import autoImportVueComponentsPlugin from "unplugin-vue-components/vite";
-import lazyVueComponentsPlugin, { lazyVueComponentsResolver } from "./src/plugins/lazy-vue-components.js";
+import { lazyVueComponentsPlugin, lazyVueComponentsResolver } from "./src/plugins/lazy-vue-components.js";
 
 const {
     SERVER_PORT,
@@ -126,7 +125,7 @@ export default defineConfig({
                         type: true
                     }
                 ]
-            }) as any,
+            }),
             autoImportVueComponentsPlugin({
                 dts: "unplugin-vue-components.d.ts",
                 dirs: [
@@ -136,13 +135,13 @@ export default defineConfig({
                 resolvers: [
                     lazyVueComponentsResolver()
                 ]
-            }) as any,
+            }),
             lazyVueComponentsPlugin({
                 dirs: [
                     "src/components",
                     "src/domains/**/components"
                 ]
-            }) as any
+            })
         ],
         resolve: {
             alias: {

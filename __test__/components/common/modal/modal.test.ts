@@ -94,8 +94,7 @@ describe("components/common/modal/modal.vue", () => {
 
         const dialog = wrapper.find("dialog") as DOMWrapper<HTMLDialogElement>;
 
-        // @ts-expect-error: FIXME
-        const closeOnBackdropClickSpy = vi.spyOn(wrapper.vm, "closeOnBackdropClick");
+        const closeOnBackdropClickSpy = vi.spyOn(wrapper.vm as any, "closeOnBackdropClick");
 
         await dialog.trigger("click");
 
@@ -115,8 +114,7 @@ describe("components/common/modal/modal.vue", () => {
         const dialog = wrapper.find("dialog") as DOMWrapper<HTMLDialogElement>;
         const inner = dialog.find(".inner");
 
-        // @ts-expect-error: FIXME
-        const closeOnBackdropClickSpy = vi.spyOn(wrapper.vm, "closeOnBackdropClick");
+        const closeOnBackdropClickSpy = vi.spyOn(wrapper.vm as any, "closeOnBackdropClick");
 
         await inner.trigger("click");
 

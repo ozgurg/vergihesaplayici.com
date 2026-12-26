@@ -45,7 +45,7 @@ export type Props = {
     href?: URL | string;
     loading?: boolean;
     disabled?: boolean;
-} & /* @vue-ignore */ Partial<HtmlAttrs_a | HtmlAttrs_button>;
+} & /* @vue-ignore */ Partial<Omit<HtmlAttrs_a, "href"> & Omit<HtmlAttrs_button, "disabled">>;
 
 const props = withDefaults(defineProps<Props>(), {
     variant: "filled",

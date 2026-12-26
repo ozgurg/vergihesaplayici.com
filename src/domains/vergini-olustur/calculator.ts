@@ -42,12 +42,8 @@ export class Calculator {
             let amount = 0;
 
             if (_taxItem.rateType === "percent") {
-                // oxlint-disable-next-line unicorn/prefer-ternary
-                if (_taxItem.baseAmountMode === "base-amount") {
-                    amount += calculateTaxFromTaxFreePrice(this.basePrice, _taxItem.rate);
-                } else { // previous-amount
-                    amount += calculateTaxFromTaxFreePrice(currentPrice, _taxItem.rate);
-                }
+                const baseAmount = _taxItem.baseAmountMode === "base-amount" ? this.basePrice : currentPrice;
+                amount += calculateTaxFromTaxFreePrice(baseAmount, _taxItem.rate);
             } else { // unit
                 amount += _taxItem.rate * this.exchangeRates.rates[_taxItem.rateTypeUnitCurrency];
             }

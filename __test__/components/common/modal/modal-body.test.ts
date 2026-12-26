@@ -16,13 +16,11 @@ describe("components/common/modal/modal-body.vue", () => {
                 }
             }
         });
-        // @ts-expect-error: FIXME
-        expect(wrapper.vm.tabsModelValue).toBe(testTabsModelValue);
+        expect((wrapper.vm as any).tabsModelValue).toBe(testTabsModelValue);
     });
 
     it("uses default `tabs.modelValue` if not injected", () => {
         const wrapper = mount(ModalBody);
-        // @ts-expect-error: FIXME
-        expect(wrapper.vm.tabsModelValue).toBeUndefined();
+        expect((wrapper.vm as any).tabsModelValue).toBeUndefined();
     });
 });

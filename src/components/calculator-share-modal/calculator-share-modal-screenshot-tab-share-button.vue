@@ -19,8 +19,7 @@ import type {
 import { icon_share } from "@/utils/icons.js";
 
 const screenshotEl = inject<Ref<CalculatorShareModalScreenshotTabScreenshotInstance>>("screenshotEl");
-// oxlint-disable-next-line typescript/no-non-null-assertion
-const screenshotFileName = inject<string>("screenshotFileName")!;
+const screenshotFileName = inject<string>("screenshotFileName", "");
 const isLoading = ref<boolean>(false);
 
 const _capture = async (): Promise<Blob> => {

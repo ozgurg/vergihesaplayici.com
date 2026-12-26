@@ -10,7 +10,7 @@ export const stringToHue = (string: string): HSLColor["h"] => {
 
 export const stringToHSL = (string: string): HSLColor => {
     const h = stringToHue(string);
-    const s = 50 + (stringToHue(string + "s") % 50);
-    const l = 40 + (stringToHue(string + "l") % 25);
+    const s = 50 + (stringToHue(`${string}s`) % 50);
+    const l = 40 + (stringToHue(`${string}l`) % 25);
     return { h, s, l };
 };

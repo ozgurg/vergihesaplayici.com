@@ -16,8 +16,11 @@ export const getActiveIphonePresets = (): Omit<Preset, "brandId">[] => {
 };
 
 export const getDefaultModelSlug = (): Preset["slug"] => {
-    // oxlint-disable-next-line typescript/no-non-null-assertion
-    return getActiveIphonePresets().at(-1)!.slug;
+    const lastPreset = getActiveIphonePresets().at(-1);
+    if (!lastPreset) {
+        throw new Error("No active iPhone presets found");
+    }
+    return lastPreset.slug;
 };
 
 export const getComparisonBySlug = (modelSlug: Preset["slug"]): ComparisonResult | null => {

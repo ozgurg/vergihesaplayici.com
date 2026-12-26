@@ -1,12 +1,10 @@
 import type { AstroIntegration } from "astro";
 
-// oxlint-disable-next-line import/no-relative-parent-imports
-import { fetchAndGenerateApplePrices } from "../domains/iphone-ulke-fiyatlari/utils/apple-prices.js";
+import { fetchAndGenerateApplePrices } from "@/domains/iphone-ulke-fiyatlari/utils/apple-prices.js";
 
 const INTEGRATION_NAME = "fetch-apple-prices";
 
-// oxlint-disable-next-line import/no-default-export
-export default function fetchApplePricesIntegration(): AstroIntegration {
+export const fetchApplePricesIntegration = (): AstroIntegration => {
     return {
         name: INTEGRATION_NAME,
         hooks: {
@@ -21,4 +19,4 @@ export default function fetchApplePricesIntegration(): AstroIntegration {
             }
         }
     };
-}
+};

@@ -168,8 +168,13 @@ const moveTaxItemUp = (index: number): void => {
         return;
     }
 
-    // oxlint-disable-next-line typescript/no-non-null-assertion
-    form.taxItems.splice(index - 1, 2, form.taxItems[index]!, form.taxItems[index - 1]!);
+    const currentItem = form.taxItems[index];
+    const previousItem = form.taxItems[index - 1];
+    if (!currentItem || !previousItem) {
+        return;
+    }
+
+    form.taxItems.splice(index - 1, 2, currentItem, previousItem);
 
     nextTick(() => {
         const newButton = document.querySelector(`[data-sortable-handle]:nth-child(${index})`) as HTMLButtonElement;
@@ -184,8 +189,13 @@ const moveTaxItemDown = (index: number): void => {
         return;
     }
 
-    // oxlint-disable-next-line typescript/no-non-null-assertion
-    form.taxItems.splice(index, 2, form.taxItems[index + 1]!, form.taxItems[index]!);
+    const currentItem = form.taxItems[index];
+    const nextItem = form.taxItems[index + 1];
+    if (!currentItem || !nextItem) {
+        return;
+    }
+
+    form.taxItems.splice(index, 2, nextItem, currentItem);
 
     nextTick(() => {
         const newButton = document.querySelector(`[data-sortable-handle]:nth-child(${index + 2})`) as HTMLButtonElement;

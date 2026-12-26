@@ -19,8 +19,7 @@ describe("utils/clipboard.js", () => {
         });
 
         it("throws error if Clipboard API is not supported", () => {
-            // @ts-expect-error test unsupported clipboard API
-            delete window.navigator.clipboard;
+            Reflect.deleteProperty(window.navigator, "clipboard");
             expect(() => {
                 copyUrlToClipboard(testUrl);
             }).toThrow("Clipboard API is not supported");
@@ -60,8 +59,7 @@ describe("utils/clipboard.js", () => {
         });
 
         it("throws error if Clipboard API is not supported", () => {
-            // @ts-expect-error test unsupported clipboard API
-            delete window.navigator.clipboard;
+            Reflect.deleteProperty(window.navigator, "clipboard");
             expect(() => {
                 copyPngFileToClipboard(testBlob);
             }).toThrow("Clipboard API is not supported");
