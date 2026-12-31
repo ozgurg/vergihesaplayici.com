@@ -9,7 +9,7 @@
 </template>
 
 <script lang="ts">
-export const MINIMUM_WAGE_GROSS_MONTHLY = 28_075;
+export const MINIMUM_WAGE_GROSS_MONTHLY = 36_521.1;
 </script>
 
 <script lang="ts" setup>

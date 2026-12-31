@@ -112,7 +112,7 @@ describe("domains/telefon-vergisi/calculator.js", () => {
         },
         expectedOutput: {
             taxFree: 500,
-            taxAdded: 54_778
+            taxAdded: 69_878
         }
     });
     calculate({
@@ -125,7 +125,7 @@ describe("domains/telefon-vergisi/calculator.js", () => {
         },
         expectedOutput: {
             taxFree: 1_500,
-            taxAdded: 55_778
+            taxAdded: 70_878
         }
     });
     calculate({
@@ -138,7 +138,7 @@ describe("domains/telefon-vergisi/calculator.js", () => {
         },
         expectedOutput: {
             taxFree: 5_000,
-            taxAdded: 59_278
+            taxAdded: 74_378
         }
     });
 
@@ -151,7 +151,7 @@ describe("domains/telefon-vergisi/calculator.js", () => {
             mode: "tax-added-to-tax-free"
         },
         expectedOutput: {
-            taxFree: -53_778,
+            taxFree: -68_878,
             taxAdded: 500
         }
     });
@@ -164,7 +164,7 @@ describe("domains/telefon-vergisi/calculator.js", () => {
             mode: "tax-added-to-tax-free"
         },
         expectedOutput: {
-            taxFree: -52_778,
+            taxFree: -67_878,
             taxAdded: 1_500
         }
     });
@@ -177,7 +177,7 @@ describe("domains/telefon-vergisi/calculator.js", () => {
             mode: "tax-added-to-tax-free"
         },
         expectedOutput: {
-            taxFree: -49_278,
+            taxFree: -64_378,
             taxAdded: 5_000
         }
     });

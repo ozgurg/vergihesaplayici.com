@@ -155,7 +155,7 @@ export class Calculator {
 
     // "Kayıt ücreti" | TRT | "unit"
     private calculateTax_registration(): void {
-        this.taxRates.registration = 54_258; // https://x.com/ozanbingoll/status/2006416851216028066
+        this.taxRates.registration = 69_358; // https://www.vodafone.com.tr/teknoloji/blog/yurtdisi-telefon-imei-kayit-ucreti-ne-kadar
         this.taxFees.registration = this.taxRates.registration;
         this.calculatePrice(this.taxFees.registration);
     }
