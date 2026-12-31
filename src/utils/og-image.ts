@@ -3,24 +3,27 @@ import satori from "satori";
 import sharp from "sharp";
 import { html } from "satori-html";
 
-const FONT_VERSION = "5.3.1";
+const FONT_VERSION = "6.0.2";
 const OG_IMAGE_QUALITY = 75;
 const OG_IMAGE_WIDTH_IN_PIXELS = 1_200;
 const OG_IMAGE_HEIGHT_IN_PIXELS = 627;
 const DEBUG = import.meta.env.DEV;
 
 const fontCache = new Map<string, Font>();
-const loadFont = async (url: `https://${string}.woff`, name: Font["name"]): Promise<Font> => {
+const loadFont = async (url: `https://${string}.ttf`, name: Font["name"]): Promise<Font> => {
     const cacheKey = `${name}-${url}`;
     const cachedFont = fontCache.get(cacheKey);
     if (cachedFont) {
         return cachedFont;
     }
-    const font = await fetch(url)
-        .then(async _response => ({
-            data: await _response.arrayBuffer(),
-            name
-        }));
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error(`Failed to load font "${name}" from ${url}: ${response.status} ${response.statusText}`);
+    }
+    const font: Font = {
+        data: await response.arrayBuffer(),
+        name
+    };
     fontCache.set(cacheKey, font);
     return font;
 };
@@ -61,8 +64,8 @@ type OgImageResult = {
 
 export const ogImage = async (): Promise<OgImageResult> => {
     const fonts = {
-        normal: await loadFont(`https://cdn.jsdelivr.net/fontsource/fonts/google-sans@${FONT_VERSION}/latin-500-normal.woff`, "Normal"),
-        bold: await loadFont(`https://cdn.jsdelivr.net/fontsource/fonts/google-sans@${FONT_VERSION}/latin-700-normal.woff`, "Bold")
+        normal: await loadFont(`https://cdn.jsdelivr.net/fontsource/fonts/google-sans@${FONT_VERSION}/latin-500-normal.ttf`, "Normal"),
+        bold: await loadFont(`https://cdn.jsdelivr.net/fontsource/fonts/google-sans@${FONT_VERSION}/latin-700-normal.ttf`, "Bold")
     };
 
     const satoriOptions = {
